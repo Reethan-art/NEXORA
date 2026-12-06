@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Guess the Output | Spectrum 2K26</title>
+<style>
+:root{--bg:#140c3a;--pn:#241a5a;--pn2:#2e2270;--ln:#5a4aa8;--cy:#7be8ff;--am:#ffd36b;--rd:#ff7ea8;--gr:#7ef0c0;--tx:#fff8ff;--mu:#cdc3f0;--fy:"Ink Free","Segoe Print","Bradley Hand","Chalkboard SE","Comic Sans MS",cursive}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--tx);font:16px/1.55 "Segoe UI",system-ui,Arial,sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(#5fe3ff0a 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,#5fe3ff0a 1px,transparent 1px) 0 0/44px 44px,radial-gradient(60% 50% at 85% 0,#3a2a8040,transparent)}
+.shell{position:relative;max-width:1080px;margin:auto;padding:20px}
+.hidden{display:none!important}.mu{color:var(--mu)}.sm{font-size:13px}
+button,input,select{font:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:42px;height:42px;border-radius:10px;background:var(--cy);color:#06121f;display:grid;place-items:center;font:800 17px Consolas,monospace}
+.bn{font-weight:800;font-size:20px;line-height:1.1}.tr{display:flex;gap:8px;align-items:center}
+.btn{border:0;border-radius:10px;padding:13px 22px;font-weight:700;color:#06121f;background:var(--cy);transition:transform .15s,filter .15s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--tx);border:1px solid var(--ln)}
+.btn.sm{padding:8px 13px;font-size:13px}.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.btn.danger{background:#4a2438;color:#ffdce5;border:1px solid #8a4260}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center;padding:14px 0 30px}
+h1{font-size:clamp(42px,7vw,78px);line-height:.98;letter-spacing:-2px;margin:0 0 18px;font-weight:800}
+h2{margin:0 0 10px;font-size:22px}
+.lead{font-size:18px;color:var(--mu);max-width:520px;margin:0 0 26px}
+.code{background:#060b18;border:1px solid var(--ln);border-radius:14px;overflow:hidden}
+.cbar{display:flex;gap:6px;align-items:center;padding:10px 14px;background:#111d3b;color:var(--mu);font-size:12px}
+.cbar i{width:9px;height:9px;border-radius:50%;background:var(--rd)}.cbar i:nth-child(2){background:var(--am)}.cbar i:nth-child(3){background:var(--gr)}.cbar span:first-of-type{margin-left:8px}
+pre{margin:0;padding:20px 22px;font:16px/1.8 Consolas,"Courier New",monospace;color:#c9f4ff;white-space:pre;overflow-x:auto}
+.out{border-top:1px dashed var(--ln);padding:12px 22px;font:15px Consolas,monospace;color:var(--am)}
+.specs{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--ln);border-radius:14px;background:var(--pn);margin-bottom:22px}
+.specs div{padding:18px 20px;border-right:1px solid var(--ln)}.specs div:last-child{border:0}
+.specs b{display:block;font-size:30px;line-height:1.1}
+.card{background:var(--pn);border:1px solid var(--ln);border-radius:16px;padding:clamp(18px,3vw,30px)}
+ol{padding-left:20px;margin:8px 0 0;color:var(--mu)}ol li{margin:7px 0}ol b{color:var(--tx)}
+.field{display:grid;gap:6px;margin:14px 0}.field label{font-size:13px;font-weight:600;color:#c6d3ee}
+.field input,.field select{width:100%;padding:13px;border-radius:10px;border:1px solid #38497a;background:#0a1330;color:var(--tx)}
+.form{max-width:520px;margin:0 auto}
+/* test */
+.tgrid{display:grid;grid-template-columns:1fr 250px;gap:20px;align-items:start}
+.side{position:sticky;top:16px;display:grid;gap:16px;justify-items:center;text-align:center}
+.ring{position:relative;width:190px;height:190px}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9}.rb{stroke:#1e2d56}.rf{stroke:var(--cy);stroke-linecap:round;stroke-dasharray:326.7;transition:stroke-dashoffset .3s linear,stroke .3s}
+.rt{position:absolute;inset:0;display:grid;place-content:center}
+.rt b{font:700 40px Consolas,monospace;font-variant-numeric:tabular-nums}
+.ring.warn .rf{stroke:var(--am)}.ring.warn b{color:var(--am)}
+.ring.hot .rf{stroke:var(--rd)}.ring.hot b{color:var(--rd);animation:bl .8s infinite alternate}
+@keyframes bl{to{opacity:.5}}
+.pal{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;width:100%}
+.chip{aspect-ratio:1;border-radius:9px;border:1px solid var(--ln);background:#0c1632;color:var(--mu);font-weight:700}
+.chip.done{background:#12413a;border-color:#2c9279;color:var(--gr)}.chip.flag{box-shadow:inset 0 -4px var(--am)}
+.chip.cur{outline:2px solid var(--cy);outline-offset:1px;color:var(--tx)}
+.side .btn{width:100%}
+.qh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.badge{background:#1d3160;color:#b9d8ff;border-radius:99px;padding:4px 11px;font-size:12px;font-weight:700}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;min-height:58px;padding:14px 16px;border-radius:12px;border:1px solid #35497c;background:var(--pn2);color:var(--tx);font-size:16px;font-weight:600;font-family:Consolas,monospace}
+.opt b{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:8px;background:#26395f;color:var(--cy);font-family:"Segoe UI",sans-serif;font-size:13px}
+.opt:hover{border-color:var(--cy)}.opt.sel{border-color:var(--cy);background:#173a5a}.opt.sel b{background:var(--cy);color:#06121f}
+.nav{display:flex;justify-content:space-between;gap:10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}
+.stat{border:1px solid var(--ln);border-radius:12px;padding:14px 16px;background:#0b1530}.stat b{display:block;font-size:26px}
+.big{font-size:clamp(56px,10vw,96px);font-weight:800;line-height:1;color:var(--cy)}
+.cd{display:grid;place-items:center;min-height:60vh;text-align:center}.cd b{font-size:min(40vw,240px);line-height:1;color:var(--cy)}
+table{width:100%;border-collapse:collapse;min-width:520px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--ln);font-size:14px}th{color:var(--cy);font-size:12px}
+.rk{color:var(--am);font-weight:800}.wrap{overflow:auto}.bar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.modal{position:fixed;inset:0;background:#030612cc;display:grid;place-items:center;z-index:9;padding:20px}.modal .card{max-width:420px;width:100%}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#eafaff;color:#06121f;padding:11px 18px;border-radius:10px;font-weight:700;z-index:10}
+.foot{text-align:center;color:#6f80a6;font-size:12px;padding:28px 0 6px}
+body.intest .top,body.intest .foot{display:none}
+@media(max-width:820px){.hero,.tgrid{grid-template-columns:1fr}.specs{grid-template-columns:1fr 1fr}.specs div:nth-child(2){border-right:0}.specs div:nth-child(-n+2){border-bottom:1px solid var(--ln)}
+.side{position:static;order:-1;grid-template-columns:auto 1fr;text-align:left;align-items:center}.ring{width:120px;height:120px}.rt b{font-size:26px}.pal{grid-column:1/-1}.side .btn{grid-column:1/-1}.opts{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr 1fr}}
+
+/* ===== fairy-tale theme ===== */
+body{background:linear-gradient(#120a38 0,#2b1766 45%,#6b2f8f 78%,#c4558f 100%) fixed}body:before{display:none}
+.sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}#fx{position:fixed;inset:0;z-index:0;pointer-events:none}.shell{z-index:1}
+.moon{position:absolute;top:7vh;right:9vw;width:min(110px,18vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fffbe8,#ffe7a6 60%,#f5c96a);box-shadow:0 0 60px 20px #ffe7a655,0 0 160px 60px #ffd36b22;animation:fl 6s ease-in-out infinite alternate}
+.castle{position:absolute;left:0;bottom:0;width:100%;height:min(36vh,320px)}.win{animation:tw 2.6s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.55}}@keyframes fl{to{transform:translateY(10px)}}
+h1,h2,.bn,.big,.banner{font-family:var(--fy)}
+h1{background:linear-gradient(95deg,#fff3a8,#ffb3e6 55%,#a8f0ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 18px #ff9bd855);letter-spacing:0}
+.big{color:var(--am);text-shadow:0 0 30px #ffd36b88}
+.card,.specs{background:#231a5ad9;backdrop-filter:blur(5px)}.stat{background:#ffffff14}
+.code{background:#0f0a2e}.cbar{background:#1c1450}
+.field input,.field select{background:#150e40;border-color:#5a4aa8}.chip{background:#1b1350}.rb{stroke:#3a2d80}
+.btn{background:linear-gradient(100deg,#ffd36b,#ff9bd8);color:#3a1450}
+.logo{background:linear-gradient(135deg,#ffd36b,#ff9bd8);font-size:22px}
+.opt{border-color:#5a4aa8}.opt:hover{border-color:var(--am);transform:translateY(-2px) rotate(-.4deg)}.opt{transition:transform .15s,border-color .15s}
+.opt.sel{background:#4a2a8a;border-color:var(--am)}.opt.sel b{background:var(--am);color:#3a1450}
+.badge{background:#ffd36b;color:#3a1450;font-size:13px}
+.banner{position:fixed;top:84px;left:50%;transform:translateX(-50%);z-index:11;padding:12px 26px;border-radius:99px;background:linear-gradient(90deg,#ffd36b,#ff9bd8);color:#3a1450;font-size:24px;font-weight:700;box-shadow:0 8px 30px #0006;animation:pop .5s cubic-bezier(.2,1.6,.4,1);white-space:nowrap}
+@keyframes pop{from{transform:translateX(-50%) scale(.3);opacity:0}}
+.lbcard{max-width:560px;animation:pop2 .55s cubic-bezier(.2,1.5,.4,1)}@keyframes pop2{from{transform:scale(.6);opacity:0}}
+.lbrow{display:grid;grid-template-columns:44px 1fr 74px 56px;gap:8px;align-items:center;padding:10px 12px;border-radius:12px;background:#ffffff14;margin:7px 0;animation:rowin .4s both}
+.lbrow.me{background:linear-gradient(90deg,#ffd36b55,#ff9bd855);outline:2px solid var(--am)}.lbrow b:last-child{text-align:right;color:var(--am);font-size:18px}
+@keyframes rowin{from{opacity:0;transform:translateX(-24px)}}
+#lbl{max-height:55vh;overflow:auto}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}.side{top:calc(16px + env(safe-area-inset-top,0px))}.toast{bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+@media print{body:before,.top,.bar,.foot{display:none}body{background:#fff;color:#000}.card{border:0}th,td{color:#000}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<div class="sky"><div class="moon"></div><svg class="castle" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 230Q200 150 420 215T800 200T1200 190V300H0Z" fill="#33196e"/><g fill="#1b0f4a"><path d="M0 270Q300 200 600 250T1200 240V300H0Z"/><rect x="470" y="130" width="260" height="130"/><rect x="450" y="100" width="46" height="160"/><rect x="704" y="100" width="46" height="160"/><rect x="565" y="70" width="70" height="190"/><path d="M440 100l33-48 33 48zM694 100l33-48 33 48zM555 70l45-70 45 70z"/></g><g fill="#ffd36b" class="win"><rect x="591" y="110" width="18" height="28" rx="9"/><rect x="465" y="130" width="14" height="22" rx="7"/><rect x="719" y="130" width="14" height="22" rx="7"/><rect x="520" y="170" width="14" height="22" rx="7"/><rect x="666" y="170" width="14" height="22" rx="7"/><rect x="585" y="200" width="30" height="60" rx="15"/></g></svg></div>
+<canvas id="fx"></canvas>
+<div class="shell">
+<header class="top"><div class="brand"><div class="logo">🏰</div><div><div class="mu sm">Spectrum 2K26</div><div class="bn">Guess the Output</div></div></div>
+<div class="tr"><span class="mu sm" id="dt"></span><button class="btn ghost sm" id="lbb">🏆 Leaderboard</button><button class="btn ghost sm" id="fs" title="Full screen">Full screen</button><button class="btn ghost sm" id="adm">Organiser</button></div></header>
+<main>
+<section id="home" class="scr">
+ <div class="hero"><div><div class="mu" style="font-family:var(--fy);font-size:22px">The Enchanted Code Quest</div><h1>Guess the Output</h1><p class="lead">Step into the Code Kingdom! Read each magic spell, work out what it prints, and race the clock through four enchanted stages. Every hero gets their own set of spells.</p><button class="btn" id="go">✨ Begin the adventure</button></div>
+ <div class="code"><div class="cbar"><i></i><i></i><i></i><span>main.py</span></div><pre>for n in range(3):
+    print(n * 2)</pre><div class="out">output &gt; ?</div></div></div>
+ <div class="specs"><div><b id="c1"></b><span class="mu sm">questions for you</span></div><div><b id="c2"></b><span class="mu sm">minutes in total</span></div><div><b>Python 3</b><span class="mu sm">output questions</span></div><div><b>Class 6 to 9</b><span class="mu sm">your own class set</span></div></div>
+ <div class="card"><h2>How it works</h2><ol><li><b>Register</b> with your name, school and class.</li><li><b>Get your set.</b> Questions are drawn at random for your class and grow harder through four stages: Sprout Garden, Enchanted Forest, Dragon’s Cave and Wizard Tower. Answer order is shuffled, so no two screens match.</li><li><b>Watch the ring.</b> The timer starts after a 3-2-1 countdown and keeps running even if the page reloads.</li><li><b>Move freely.</b> Change answers and mark questions for review until you submit or time runs out.</li><li><b>Score:</b> 10, 15, 20 or 25 points per correct answer, rising with difficulty. Ties are broken by finishing time.</li></ol></div>
+</section>
+
+<section id="reg" class="scr hidden"><div class="card form"><h2>Enter your details</h2><p class="mu">Your timer starts right after the countdown.</p>
+<form id="rf2"><div class="field"><label for="nm">Your name</label><input id="nm" maxlength="40" required autocomplete="off"></div>
+<div class="field"><label for="sc">School</label><input id="sc" maxlength="60" required autocomplete="off"></div>
+<div class="field"><label for="gr">Class</label><select id="gr" required><option value="">Choose your class</option><option>6</option><option>7</option><option>8</option><option>9</option></select></div>
+<div class="field"><label for="st">PC or seat number (optional)</label><input id="st" maxlength="10" autocomplete="off"></div>
+<div class="nav" style="margin-top:20px"><button type="button" class="btn ghost" id="bk">Back</button><button class="btn" type="submit">Begin test</button></div></form></div></section>
+
+<section id="cd" class="scr hidden"><div class="cd"><div><div class="mu">Get ready</div><b id="cdn">3</b></div></div></section>
+
+<section id="test" class="scr hidden"><div class="tgrid">
+ <div class="card"><div class="qh"><span class="badge" id="topic"></span><span class="mu sm"><span id="qn"></span> &nbsp;|&nbsp; <span id="pts"></span></span></div>
+  <h2 style="margin-top:16px">What will this program print?</h2>
+  <div class="code"><div class="cbar"><i></i><i></i><i></i><span>main.py</span></div><pre id="code"></pre></div>
+  <div class="opts" id="opts"></div>
+  <div class="nav"><button class="btn ghost" id="prev">Back</button><button class="btn ghost" id="flag">Mark for review</button><button class="btn" id="next">Next</button></div></div>
+ <aside class="side"><div class="ring" id="cb" role="timer"><svg viewBox="0 0 120 120"><circle class="rb" cx="60" cy="60" r="52"/><circle class="rf" id="rf" cx="60" cy="60" r="52"/></svg><div class="rt"><b id="clock">00:00</b><span class="mu sm">time left</span></div></div>
+ <div><div id="who" style="font-weight:700"></div><div class="mu sm">Keys: A-D answer, arrows move</div></div>
+ <div class="pal" id="pal"></div><button class="btn" id="sub">Submit test</button></aside>
+</div></section>
+
+<section id="res" class="scr hidden"><div class="card"><div class="mu" id="rtt" style="font-family:var(--fy);font-size:24px"></div><div id="rstar" style="font-size:38px;color:var(--am)"></div><div class="big" id="rs">0</div><div class="mu" id="rm"></div>
+ <div class="stats"><div class="stat"><b id="rc">0</b><span class="mu sm">correct</span></div><div class="stat"><b id="ra">0%</b><span class="mu sm">accuracy</span></div><div class="stat"><b id="rd">0</b><span class="mu sm">time used</span></div></div>
+ <p id="rk" class="mu"></p><p class="mu sm">Your result is saved. Answers are not shown so the next participant gets a fair test.</p>
+ <div class="bar"><button class="btn" id="nx">Next participant</button><button class="btn ghost" id="lbr">🏆 Show leaderboard</button></div></div></section>
+
+<section id="ad" class="scr hidden"><div class="qh"><h2>Organiser console</h2><button class="btn ghost sm" id="adh">Back to home</button></div>
+ <div class="card" id="lg" style="max-width:420px"><div class="field"><label for="pin">Organiser PIN</label><input id="pin" type="password" inputmode="numeric"></div><button class="btn" id="lgb">Unlock</button></div>
+ <div id="ap" class="hidden"><div class="stats"><div class="stat"><b id="an">0</b><span class="mu sm">results on this PC</span></div><div class="stat"><b id="aa">-</b><span class="mu sm">average accuracy</span></div><div class="stat"><b id="ac"></b><span class="mu sm">questions x minutes</span></div></div>
+ <div class="bar"><select id="flt" class="btn ghost sm"><option value="">All classes</option><option>6</option><option>7</option><option>8</option><option>9</option></select><button class="btn sm" id="ec">Download CSV</button><button class="btn ghost sm" id="ej">Save backup (JSON)</button><button class="btn ghost sm" id="ib">Merge backup from another PC</button><input type="file" id="imp" accept=".json" class="hidden"><button class="btn danger sm" id="clr">Clear this PC</button></div>
+ <div class="card"><div class="wrap"><table><thead><tr><th>Rank</th><th>Name</th><th>Class</th><th>School</th><th>PC</th><th>Score</th><th>Time</th></tr></thead><tbody id="rows"></tbody></table></div></div></div></section>
+</main>
+<div class="foot" id="ft"></div>
+</div>
+<div class="modal hidden" id="modal"><div class="card"><h2 id="mt"></h2><p class="mu" id="mp"></p><div class="nav"><button class="btn ghost" id="mk">Keep working</button><button class="btn" id="ms">Submit now</button></div></div></div>
+<div class="modal hidden" id="lbm"><div class="card lbcard"><div class="qh"><h2>🏆 Hall of Heroes</h2><select id="lbf" class="btn ghost sm"><option value="">All classes</option><option>6</option><option>7</option><option>8</option><option>9</option></select></div><div id="lbl"></div><div class="nav" style="margin-top:14px"><span></span><button class="btn" id="lbx">Continue</button></div></div></div>
+<div class="banner hidden" id="bn"></div>
+<div class="toast hidden" id="toast"></div>
+<script>
+/* ===== ORGANISER SETTINGS: edit these before copying the file to the lab PCs ===== */
+const CFG={date:"December 11, 2026",questions:10,minutes:10,pin:"2468"};
+/* ================================================================================= */
+const PTS=[10,15,20,25],C=326.7;
+const BANK={"6":[{"id":"C6-01","level":1,"topic":"Print","code":"print('Hello')","opts":["Hello","'Hello'","print(Hello)","Error"],"a":0,"why":"print() displays the text inside the quotes."},{"id":"C6-02","level":1,"topic":"Arithmetic","code":"print(8 + 4)","opts":["84","12","2","Error"],"a":1,"why":"8 + 4 = 12."},{"id":"C6-03","level":1,"topic":"Variables","code":"name = 'Mia'\nprint(name)","opts":["name","Mia","'name'","Error"],"a":1,"why":"The variable name stores the string Mia."},{"id":"C6-04","level":1,"topic":"Multiplication","code":"x = 5\nprint(x * 3)","opts":["8","15","53","2"],"a":1,"why":"The value 5 is multiplied by 3."},{"id":"C6-05","level":2,"topic":"Division","code":"print(18 // 5)","opts":["3.6","3","4","2"],"a":1,"why":"// gives the whole-number quotient: 3."},{"id":"C6-06","level":2,"topic":"Remainder","code":"print(17 % 4)","opts":["4","1","3","0"],"a":1,"why":"17 divided by 4 leaves a remainder of 1."},{"id":"C6-07","level":2,"topic":"Strings","code":"word = 'CODE'\nprint(word[1])","opts":["C","O","D","E"],"a":1,"why":"String indexing starts at 0, so index 1 is O."},{"id":"C6-08","level":2,"topic":"Comparison","code":"print(6 > 9)","opts":["True","False","6","9"],"a":1,"why":"6 is not greater than 9, so the result is False."},{"id":"C6-09","level":3,"topic":"Loops","code":"for n in range(3):\n    print(n)","opts":["1 2 3","0 1 2","0 1 2 3","3"],"a":1,"why":"range(3) produces 0, 1 and 2."},{"id":"C6-10","level":3,"topic":"Conditions","code":"score = 7\nif score >= 5:\n    print('Pass')\nelse:\n    print('Try')","opts":["Pass","Try","7","Error"],"a":0,"why":"7 is greater than or equal to 5."},{"id":"C6-11","level":4,"topic":"Loop tracing","code":"total = 0\nfor n in range(1, 4):\n    total += n\nprint(total)","opts":["3","4","6","7"],"a":2,"why":"The loop adds 1 + 2 + 3, giving 6."},{"id":"C6-12","level":4,"topic":"String length","code":"msg = 'PYTHON'\nprint(len(msg))","opts":["5","6","7","PYTHON"],"a":1,"why":"PYTHON contains six characters."}],"7":[{"id":"C7-01","level":1,"topic":"Variables","code":"a = 12\nb = 3\nprint(a - b)","opts":["9","15","4","123"],"a":0,"why":"12 minus 3 equals 9."},{"id":"C7-02","level":1,"topic":"Strings","code":"print('Py' + 'thon')","opts":["Py thon","Python","Py+thon","Error"],"a":1,"why":"The + operator joins the two strings."},{"id":"C7-03","level":1,"topic":"Order of operations","code":"print(2 + 3 * 4)","opts":["20","14","24","9"],"a":1,"why":"Multiplication happens before addition: 2 + 12 = 14."},{"id":"C7-04","level":2,"topic":"Boolean","code":"x = 10\nprint(x == 10)","opts":["10","False","True","None"],"a":2,"why":"The equality test is true because x is 10."},{"id":"C7-05","level":2,"topic":"If/else","code":"temp = 25\nif temp > 30:\n    print('Hot')\nelse:\n    print('Cool')","opts":["Hot","Cool","25","Error"],"a":1,"why":"25 is not greater than 30, so the else branch runs."},{"id":"C7-06","level":2,"topic":"Slicing","code":"word = 'SPECTRUM'\nprint(word[0:3])","opts":["SPE","PEC","SPECT","SP"],"a":0,"why":"The slice includes indexes 0, 1 and 2, but not 3."},{"id":"C7-07","level":3,"topic":"For loop","code":"for i in range(2, 6, 2):\n    print(i)","opts":["2 4","2 4 6","2 3 4 5","4 6"],"a":0,"why":"The range starts at 2, steps by 2 and stops before 6."},{"id":"C7-08","level":3,"topic":"List indexing","code":"colors = ['red', 'blue', 'green']\nprint(colors[-1])","opts":["red","blue","green","-1"],"a":2,"why":"Index -1 refers to the last list item."},{"id":"C7-09","level":3,"topic":"Loop total","code":"s = 1\nfor i in range(1, 4):\n    s = s * i\nprint(s)","opts":["6","24","10","4"],"a":0,"why":"The values multiply as 1 × 1 × 2 × 3 = 6."},{"id":"C7-10","level":4,"topic":"Nested conditions","code":"x = 8\nif x > 5:\n    if x < 10:\n        print('YES')\n    else:\n        print('NO')","opts":["YES","NO","8","Nothing"],"a":0,"why":"Both conditions are true for x = 8."},{"id":"C7-11","level":4,"topic":"List update","code":"nums = [2, 4, 6]\nnums[1] = 9\nprint(nums)","opts":["[2, 4, 6]","[2, 9, 6]","[9, 4, 6]","[2, 4, 9]"],"a":1,"why":"Index 1 is the second element, which changes from 4 to 9."},{"id":"C7-12","level":4,"topic":"While loop","code":"n = 3\nwhile n > 0:\n    print(n, end=' ')\n    n -= 1","opts":["3 2 1","3 2 1 0","1 2 3","3 3 3"],"a":0,"why":"The loop prints 3, then 2, then 1; it stops at 0."}],"8":[{"id":"C8-01","level":1,"topic":"Type conversion","code":"x = '7'\nprint(int(x) + 2)","opts":["72","9","'72'","Error"],"a":1,"why":"int('7') converts the string to the integer 7; 7 + 2 = 9."},{"id":"C8-02","level":1,"topic":"Exponent","code":"print(3 ** 2)","opts":["6","9","8","5"],"a":1,"why":"** is the exponent operator: 3 squared is 9."},{"id":"C8-03","level":1,"topic":"String repeat","code":"print('Go' * 3)","opts":["Go3","Go Go Go","GoGoGo","Error"],"a":2,"why":"Multiplying a string by 3 repeats it three times."},{"id":"C8-04","level":2,"topic":"Logical operators","code":"a = 5\nb = 8\nprint(a < 6 and b > 6)","opts":["True","False","5","8"],"a":0,"why":"Both comparisons are true, so True and True gives True."},{"id":"C8-05","level":2,"topic":"String methods","code":"text = 'spectrum'\nprint(text.upper())","opts":["spectrum","SPECTRUM","Spectrum","Upper"],"a":1,"why":"upper() returns the string in uppercase."},{"id":"C8-06","level":2,"topic":"List length","code":"items = [4, 8, 12, 16]\nprint(len(items))","opts":["3","4","12","16"],"a":1,"why":"There are four elements in the list."},{"id":"C8-07","level":3,"topic":"Loop and condition","code":"for n in range(1, 5):\n    if n % 2 == 0:\n        print(n, end=' ')","opts":["1 3","2 4","1 2 3 4","4"],"a":1,"why":"Only even values 2 and 4 satisfy the condition."},{"id":"C8-08","level":3,"topic":"Dictionary","code":"student = {'name': 'Ari', 'grade': 8}\nprint(student['grade'])","opts":["name","Ari","8","grade"],"a":2,"why":"The key 'grade' maps to the integer 8."},{"id":"C8-09","level":3,"topic":"Slicing","code":"nums = [10, 20, 30, 40, 50]\nprint(nums[1:4:2])","opts":["[10, 30]","[20, 40]","[20, 30, 40]","[40, 50]"],"a":1,"why":"Starting at index 1, take every second item before index 4: 20 and 40."},{"id":"C8-10","level":4,"topic":"Nested loops","code":"for i in range(2):\n    for j in range(2):\n        print(i + j, end=' ')","opts":["0 1 1 2","0 0 1 1","1 2 2 3","0 1 2 3"],"a":0,"why":"The pairs (0,0), (0,1), (1,0), (1,1) produce 0, 1, 1, 2."},{"id":"C8-11","level":4,"topic":"Function","code":"def double(n):\n    return n * 2\nprint(double(6) + 1)","opts":["12","13","7","14"],"a":1,"why":"double(6) returns 12, then 1 is added."},{"id":"C8-12","level":4,"topic":"List methods","code":"values = [3, 1, 2]\nvalues.sort()\nprint(values[0])","opts":["3","1","2","[1, 2, 3]"],"a":1,"why":"sort() arranges the list in ascending order; the first item is 1."},{"id":"C8-13","level":4,"topic":"Boolean logic","code":"print(not (4 == 4) or 2 < 5)","opts":["True","False","4","Error"],"a":0,"why":"not True is False; False or True evaluates to True."}],"9":[{"id":"C9-01","level":1,"topic":"Floor division","code":"print(-17 // 5)","opts":["-3","-4","3","4"],"a":1,"why":"Floor division rounds down toward negative infinity, so the result is -4."},{"id":"C9-02","level":1,"topic":"Operator precedence","code":"print(2 ** 3 ** 2)","opts":["64","512","256","36"],"a":1,"why":"Exponentiation groups from right to left: 2 ** (3 ** 2) = 512."},{"id":"C9-03","level":1,"topic":"String indexing","code":"s = 'COMPUTER'\nprint(s[-3])","opts":["U","T","P","E"],"a":1,"why":"Negative indexing starts from the end; -1 is R, -2 is E, -3 is T."},{"id":"C9-04","level":2,"topic":"Membership","code":"letters = 'SPECTRUM'\nprint('CT' in letters)","opts":["True","False","CT","Error"],"a":0,"why":"The substring CT occurs in SPECTRUM."},{"id":"C9-05","level":2,"topic":"Else-if","code":"n = 0\nif n > 0:\n    print('P')\nelif n == 0:\n    print('Z')\nelse:\n    print('N')","opts":["P","Z","N","Nothing"],"a":1,"why":"The first condition is false; n == 0 is true, so Z is printed."},{"id":"C9-06","level":2,"topic":"List concatenation","code":"a = [1, 2]\nb = [3]\nprint(a + b)","opts":["[1, 2, 3]","[4, 2]","[1, 2, [3]]","Error"],"a":0,"why":"List + joins the two lists into one list."},{"id":"C9-07","level":3,"topic":"Continue","code":"for n in range(5):\n    if n == 2:\n        continue\n    print(n, end=' ')","opts":["0 1 2 3 4","0 1 3 4","2","1 3 4"],"a":1,"why":"continue skips the print for n = 2."},{"id":"C9-08","level":3,"topic":"Accumulator","code":"result = 0\nfor n in [2, 4, 6]:\n    result += n // 2\nprint(result)","opts":["6","12","3","4"],"a":0,"why":"The loop adds 1 + 2 + 3, giving 6."},{"id":"C9-09","level":3,"topic":"Nested loop count","code":"count = 0\nfor i in range(3):\n    for j in range(2):\n        count += 1\nprint(count)","opts":["3","5","6","9"],"a":2,"why":"The inner loop runs twice for each of three outer-loop iterations: 3 × 2 = 6."},{"id":"C9-10","level":4,"topic":"Function and default","code":"def add(a, b=4):\n    return a + b\nprint(add(3) * add(1, 2))","opts":["21","15","18","24"],"a":0,"why":"add(3) is 7 and add(1, 2) is 3; 7 × 3 = 21."},{"id":"C9-11","level":4,"topic":"Nested conditions","code":"x = 12\ny = 5\nif x > 10 and y < 5:\n    print('A')\nelif x > 10 or y < 5:\n    print('B')\nelse:\n    print('C')","opts":["A","B","C","A and B"],"a":1,"why":"The first condition is false because y is not less than 5. The elif is true because x > 10."},{"id":"C9-12","level":4,"topic":"Dictionary update","code":"marks = {'A': 5, 'B': 7}\nmarks['A'] += 3\nprint(marks['A'] + marks['B'])","opts":["12","15","8","10"],"a":1,"why":"A becomes 8 and B remains 7; 8 + 7 = 15."},{"id":"C9-13","level":4,"topic":"Loop and string","code":"word = 'CODE'\nanswer = ''\nfor ch in word:\n    answer = ch + answer\nprint(answer)","opts":["CODE","EDOC","C O D E","Error"],"a":1,"why":"Each character is added to the front, reversing the string to EDOC."}]};
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const getR=()=>ld("cq_results",[]),cmp=(a,b)=>b.score-a.score||a.duration-b.duration,mmss=s=>String(s/60|0).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+let S=null,T=0;
+function show(id){document.querySelectorAll(".scr").forEach(e=>e.classList.toggle("hidden",e.id!==id));document.body.classList.toggle("intest",id==="test");scrollTo(0,0)}
+function toast(m){const t=$("toast");t.textContent=m;t.classList.remove("hidden");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.add("hidden"),2600)}
+function pick(g){const b=shuf(BANK[g]),n=Math.min(CFG.questions,b.length),o=[];
+ for(let l=1;l<=4;l++){const q=b.find(x=>x.level===l);if(q)o.push(q)}
+ for(const q of b){if(o.length>=n)break;if(!o.includes(q))o.push(q)}
+ return shuf(o.slice(0,n)).sort((a,b)=>a.level-b.level).map(q=>{const d=shuf(q.opts.map((_,i)=>i));return{id:q.id,level:q.level,topic:q.topic,code:q.code,opts:d.map(i=>q.opts[i]),a:d.indexOf(q.a)}})}
+async function begin(p){S={p,qs:pick(p.grade),ans:[],flag:[],i:0};show("cd");
+ for(const n of [3,2,1]){$("cdn").textContent=n;await new Promise(r=>setTimeout(r,800))}
+ S.start=Date.now();S.end=S.start+CFG.minutes*60000;save();run()}
+const save=()=>sv("cq_active",S);
+function run(){show("test");$("who").textContent=`${S.p.name} (Class ${S.p.grade})`;draw();clearInterval(T);T=setInterval(tick,250);tick()}
+const STG=[["Sprout Garden","🌱"],["Enchanted Forest","🌲"],["Dragon’s Cave","🐉"],["Wizard Tower","🧙"]];
+function banner(m,big){const b=$("bn");b.textContent=m;b.classList.remove("hidden");b.style.animation="none";b.offsetWidth;b.style.animation="";clearTimeout(banner.t);banner.t=setTimeout(()=>b.classList.add("hidden"),1900);if(big)burst(innerWidth/2,110,40)}
+function draw(){const q=S.qs[S.i],n=S.qs.length;S.sn=S.sn||[];if(!S.sn.includes(q.level)){S.sn.push(q.level);banner(`${STG[q.level-1][1]} ${STG[q.level-1][0]}`)}
+ $("qn").textContent=`Question ${S.i+1} of ${n}`;$("topic").textContent=STG[q.level-1][1]+" "+STG[q.level-1][0];$("pts").textContent=q.topic+", "+PTS[q.level-1]+" points";$("code").textContent=q.code;
+ $("opts").innerHTML=q.opts.map((o,k)=>`<button class="opt${S.ans[S.i]===k?" sel":""}" data-k="${k}"><b>${"ABCD"[k]}</b>${esc(o)}</button>`).join("");
+ $("pal").innerHTML=S.qs.map((_,k)=>`<button class="chip${k===S.i?" cur":""}${S.ans[k]!=null?" done":""}${S.flag[k]?" flag":""}" data-j="${k}" aria-label="Question ${k+1}">${k+1}</button>`).join("");
+ $("prev").disabled=S.i===0;$("next").disabled=S.i===n-1;$("flag").textContent=S.flag[S.i]?"Remove mark":"Mark for review"}
+function ans(k){S.ans[S.i]=k;const L=S.qs[S.i].level;S.cl=S.cl||[];if(!S.cl.includes(L)&&S.qs.every((q,j)=>q.level!==L||S.ans[j]!=null)){S.cl.push(L);banner(`⭐ ${STG[L-1][0]} cleared!`,1)}save();draw()}
+function go(j){S.i=j;save();draw()}
+function tick(){const r=Math.max(0,Math.ceil((S.end-Date.now())/1000)),t=CFG.minutes*60;
+ $("clock").textContent=mmss(r);$("rf").style.strokeDashoffset=C*(1-r/t);$("cb").className="ring"+(r<=60?" hot":r<=t*.25?" warn":"");if(r<=0)finish(true)}
+function ask(){const n=S.qs.length,d=S.qs.filter((_,k)=>S.ans[k]!=null).length,u=n-d;
+ $("mt").textContent=u?`${u} question${u>1?"s":""} still unanswered`:"Ready to submit?";$("mp").textContent=`You answered ${d} of ${n}. You cannot change answers after you submit.`;$("modal").classList.remove("hidden")}
+function finish(to){clearInterval(T);$("modal").classList.add("hidden");const n=S.qs.length;let sc=0,c=0,mx=0;
+ S.qs.forEach((q,k)=>{const p=PTS[q.level-1];mx+=p;if(S.ans[k]===q.a){sc+=p;c++}});
+ const dur=Math.round((Math.min(Date.now(),S.end)-S.start)/1000),
+ row={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:S.p.name,school:S.p.school,seat:S.p.seat,grade:S.p.grade,score:sc,max:mx,correct:c,total:n,accuracy:Math.round(c/n*100),duration:dur,date:new Date().toISOString()},
+ rs=getR();rs.push(row);sv("cq_results",rs);sv("cq_active",null);
+ const same=rs.filter(r=>r.grade===row.grade).sort(cmp);
+ $("rtt").textContent=(to?"Time is up, ":"Test submitted, ")+row.name;$("rs").textContent=sc;$("rm").textContent=`points out of ${mx}`;
+ $("rc").textContent=`${c}/${n}`;$("ra").textContent=row.accuracy+"%";$("rd").textContent=mmss(dur);
+ $("rk").textContent=`Rank in Class ${row.grade} on this PC: ${same.findIndex(r=>r.id===row.id)+1} of ${same.length}`;const st=row.accuracy>=80?3:row.accuracy>=50?2:1;$("rstar").textContent="★".repeat(st)+"☆".repeat(3-st);S=null;show("res");setTimeout(()=>{confetti();lb(row.id)},700)}
+function adm(){const g=$("flt").value,all=getR(),rs=all.filter(r=>!g||r.grade===g).sort(cmp);
+ $("an").textContent=all.length;$("aa").textContent=rs.length?Math.round(rs.reduce((s,r)=>s+r.accuracy,0)/rs.length)+"%":"-";$("ac").textContent=`${CFG.questions} x ${CFG.minutes}`;
+ $("rows").innerHTML=rs.length?rs.map((r,i)=>`<tr><td class="rk">#${i+1}</td><td>${esc(r.name)}</td><td>${esc(r.grade)}</td><td>${esc(r.school)}</td><td>${esc(r.seat||"-")}</td><td><b>${r.score}</b>/${r.max}</td><td>${mmss(r.duration)}</td></tr>`).join(""):`<tr><td colspan="7" class="mu">No results yet.</td></tr>`}
+async function dl(name,text,type){try{if(window.claude&&claude.use){const d=await claude.use("downloads");if(d){await d.save({filename:name,data:text});return}}}catch(e){if(!e||e.code!=="declined")toast("Could not save the file on this device");return}
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+let LB=null;
+function lb(me){if(me!==undefined)LB=me;const g=$("lbf").value,all=getR().filter(r=>!g||r.grade===g).sort(cmp);
+ const row=(r,i)=>`<div class="lbrow${r.id===LB?" me":""}" style="animation-delay:${Math.min(i,10)*70}ms"><b>${["🥇","🥈","🥉"][i]||"#"+(i+1)}</b><span>${esc(r.name)}</span><span class="mu">Class ${esc(r.grade)}</span><b>${r.score}</b></div>`;
+ let h=all.slice(0,10).map(row).join("");const j=all.findIndex(r=>r.id===LB);if(j>9)h+='<div class="mu" style="text-align:center">...</div>'+row(all[j],j);
+ $("lbl").innerHTML=h||'<p class="mu">No heroes yet. Be the first!</p>';$("lbm").classList.remove("hidden")}
+$("lbb").onclick=()=>lb(null);$("lbr").onclick=()=>lb();$("lbx").onclick=()=>$("lbm").classList.add("hidden");$("lbf").onchange=()=>lb();
+$("go").onclick=()=>{show("reg");$("nm").focus()};$("bk").onclick=()=>show("home");$("adh").onclick=()=>show("home");$("nx").onclick=()=>{$("rf2").reset();show("home")};
+$("rf2").onsubmit=e=>{e.preventDefault();const p={name:$("nm").value.trim(),school:$("sc").value.trim(),grade:$("gr").value,seat:$("st").value.trim()};if(p.name&&p.school&&p.grade)begin(p)};
+$("opts").onclick=e=>{const b=e.target.closest("[data-k]");if(b)ans(+b.dataset.k)};
+$("pal").onclick=e=>{const b=e.target.closest("[data-j]");if(b)go(+b.dataset.j)};
+$("prev").onclick=()=>go(S.i-1);$("next").onclick=()=>go(S.i+1);$("flag").onclick=()=>{S.flag[S.i]=!S.flag[S.i];save();draw()};
+$("sub").onclick=ask;$("mk").onclick=()=>$("modal").classList.add("hidden");$("ms").onclick=()=>finish(false);
+document.addEventListener("keydown",e=>{if(!S||$("test").classList.contains("hidden")||!$("modal").classList.contains("hidden"))return;
+ let k="abcd".indexOf(e.key.toLowerCase());if(k<0)k="1234".indexOf(e.key);
+ if(k>-1&&k<S.qs[S.i].opts.length)ans(k);else if(e.key==="ArrowRight"&&S.i<S.qs.length-1)go(S.i+1);else if(e.key==="ArrowLeft"&&S.i>0)go(S.i-1)});
+$("fs").onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})};
+$("adm").onclick=()=>{if(S){toast("A test is running. Let it finish first.");return}show("ad");$("lg").classList.remove("hidden");$("ap").classList.add("hidden");$("pin").value=""};
+$("lgb").onclick=()=>{if($("pin").value===CFG.pin){$("lg").classList.add("hidden");$("ap").classList.remove("hidden");adm()}else toast("Incorrect PIN")};
+$("pin").onkeydown=e=>{if(e.key==="Enter")$("lgb").click()};$("flt").onchange=adm;
+$("ec").onclick=()=>{const r=getR();if(!r.length)return toast("No results to download");const cols=["name","school","grade","seat","score","max","correct","total","accuracy","duration","date"];
+ dl("GuessTheOutput_results.csv","\ufeff"+[cols.join(","),...r.sort(cmp).map(x=>cols.map(k=>`"${String(x[k]??"").replace(/"/g,'""')}"`).join(","))].join("\r\n"),"text/csv")};
+$("ej").onclick=()=>{const r=getR();r.length?dl("GuessTheOutput_backup.json",JSON.stringify(r),"application/json"):toast("No results to save")};
+$("ib").onclick=()=>$("imp").click();
+$("imp").onchange=async e=>{try{const x=JSON.parse(await e.target.files[0].text()),rs=getR(),ids=new Set(rs.map(r=>r.id));let a=0;x.forEach(r=>{if(r&&r.id&&!ids.has(r.id)){rs.push(r);a++}});sv("cq_results",rs);adm();toast(a+" new result(s) merged")}catch(_){toast("That is not a Guess the Output backup file")}e.target.value=""};
+$("clr").onclick=()=>{const b=$("clr");if(b.dataset.arm){sv("cq_results",[]);adm();b.dataset.arm="";b.textContent="Clear this PC";return}b.dataset.arm="1";b.textContent="Click again to delete all";setTimeout(()=>{b.dataset.arm="";b.textContent="Clear this PC"},4000)};
+if(!document.fullscreenEnabled)$("fs").classList.add("hidden");
+$("dt").textContent=CFG.date;$("c1").textContent=CFG.questions;$("c2").textContent=CFG.minutes;$("ft").textContent="Spectrum 2K26, "+CFG.date;
+
+/* ===== fairy-tale effects ===== */
+const fx=$("fx"),X=fx.getContext("2d"),P=[],RM=matchMedia("(prefers-reduced-motion:reduce)").matches,COL=["#fff3a8","#ffb3e6","#a8f0ff","#c4b5ff","#b6ffd6"];
+let W,H;const rz=()=>{W=fx.width=innerWidth;H=fx.height=innerHeight};rz();addEventListener("resize",rz);
+const rnd=(a,b)=>a+Math.random()*(b-a),cc=()=>COL[rnd(0,5)|0];
+function amb(t){return t===1?{t,x:rnd(0,W),y:-10,vx:rnd(-.3,.3),vy:rnd(.5,1.1),r:rnd(3,6),a:rnd(0,6),c:"#ffc2e6"}:t===2?{t,x:rnd(0,W),y:rnd(H*.5,H),vx:rnd(-.3,.3),vy:rnd(-.35,-.05),r:rnd(2,4),a:rnd(0,6),c:"#fff59a"}:{t,x:rnd(0,W),y:-10,vx:rnd(-.2,.2),vy:rnd(.6,1.5),r:rnd(2,5),a:rnd(0,6),c:cc()}}
+for(let i=0;i<(innerWidth<700?36:66);i++){const p=amb(i%3);p.y=rnd(0,H);P.push(p)}
+function burst(x,y,n=24){if(RM)return;for(let i=0;i<n;i++){const s=rnd(2,7),g=rnd(0,6.28);P.push({t:3,x,y,vx:Math.cos(g)*s,vy:Math.sin(g)*s-2,r:rnd(2,5),a:rnd(0,6),c:cc(),life:60})}}
+function confetti(){for(let i=0;i<8;i++)setTimeout(()=>burst(rnd(W*.1,W*.9),rnd(H*.12,H*.5),32),i*170)}
+function star(x,y,r){X.beginPath();for(let i=0;i<8;i++){const q=i%2?r*.35:r,g=i*Math.PI/4;X.lineTo(x+Math.cos(g)*q,y+Math.sin(g)*q)}X.closePath();X.fill()}
+function loop(){X.clearRect(0,0,W,H);
+ for(let i=P.length-1;i>=0;i--){const p=P[i];p.a+=.04;p.x+=p.vx+(p.t===1?Math.sin(p.a)*.6:0);p.y+=p.vy;
+  if(p.t===3){p.vy+=.18;if(--p.life<=0){P.splice(i,1);continue}}else if(p.y>H+14||p.y<-24||p.x<-24||p.x>W+24){Object.assign(p,amb(p.t));continue}
+  X.globalAlpha=p.t===3?Math.min(1,p.life/30):.5+.5*Math.sin(p.a*(p.t===2?.7:2));X.fillStyle=p.c;
+  if(p.t===1){X.save();X.translate(p.x,p.y);X.rotate(p.a);X.beginPath();X.ellipse(0,0,p.r*1.4,p.r*.8,0,0,6.28);X.fill();X.restore()}
+  else if(p.t===2){X.shadowBlur=16;X.shadowColor=p.c;X.beginPath();X.arc(p.x,p.y,p.r,0,6.28);X.fill();X.shadowBlur=0}
+  else star(p.x,p.y,p.r*1.6)}
+ X.globalAlpha=1;requestAnimationFrame(loop)}
+if(!RM){loop();addEventListener("pointermove",e=>{if(Math.random()<.4)P.push({t:3,x:e.clientX,y:e.clientY,vx:rnd(-1,1),vy:rnd(-1,1),r:rnd(1.5,3.5),a:0,c:cc(),life:34})})}
+addEventListener("pointerdown",e=>burst(e.clientX,e.clientY,e.target.closest(".opt")?22:10));
+/* resume a running test after a page reload */
+const A=ld("cq_active",null);if(A&&A.qs&&A.end){S=A;Date.now()>=S.end?finish(true):run()}
+</script>
+</body></html>
